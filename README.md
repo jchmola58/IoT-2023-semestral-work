@@ -5,6 +5,66 @@ Detect **MALICIOUS vs BENIGN** IoT network traffic records from the
 The model is a random forest (the winner of Part II). It reads 39 numeric
 traffic features and returns a **probability of MALICIOUS**.
 
+## Reproducing the project
+
+### 1. Installation
+
+Clone or download this repository.
+
+Install the required Python packages:
+
+`pip install -r requirements-lock.txt`
+
+`pip install -e .`
+
+### 2. Dataset
+
+The project uses the CICIoT2023 dataset.
+
+Official dataset source:
+https://www.unb.ca/cic/datasets/iotdataset-2023.html
+
+The original CSV files are not included because of their large size (approximately 8 GB).
+
+Download the 63 merged CSV files and place them in `data/MERGED_CSV/`. The folder should contain Merged01.csv through Merged63.csv.
+
+Run the following command from the project root:
+
+`python prepare_data.py`
+
+The script takes a 5% sample from each CSV file and reproduces the original file-grouped train/test split using random seed 42.
+
+It creates:
+
+- data/ciciot_sample_5pct.parquet
+- data/train_ciciot.parquet
+- data/test_ciciot.parquet
+
+Expected results:
+
+- Total: 2,250,961 records
+- Training: 1,767,893 records (50 files)
+- Testing: 483,068 records (13 files)
+
+If the prepared Parquet files are already provided, this step can be skipped.
+
+### 3. Model
+
+If the trained Random Forest is not provided, train it using the production package or the development notebook.
+
+### 4. Notebooks
+
+Run the notebooks in the following order:
+
+1. notebook.ipynb — Problem Definition and Model Development
+2. assure_part1.ipynb — Backtesting
+3. assure_part2.ipynb — Uncertainty
+4. assure_part3.ipynb — Stress testing
+
+The assurance notebooks use the original trained Random Forest and test split. Part II uses the predictions generated in Part I.
+
+The notebooks also contain saved outputs, tables and figures for easier review.
+
 *University project: Model Development Report, Part III (production, option B).*
 
 **For whom:** someone who has records of IoT traffic features (same columns as
