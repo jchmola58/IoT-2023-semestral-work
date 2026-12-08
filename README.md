@@ -17,6 +17,22 @@ Install the required Python packages:
 
 `pip install -e .`
 
+The prepared training and testing datasets are included in the submission. The trained Random Forest model is not included because of the upload size limit.
+
+To recreate the full dataset and the trained model, run:
+
+```
+python recreate_model.py
+```
+
+After that, the Jupyter notebooks can be executed. Small numerical differences may occur due to the reconstructed dataset's row order.
+
+All notebooks also contain saved outputs for easier review.
+
+The full GitHub repository is available at:
+
+https://github.com/jchmola58/IoT-2023-semestral-work
+
 ### 2. Dataset
 
 The project uses the CICIoT2023 dataset.
